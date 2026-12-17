@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Chess Master</title><script src="https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.min.js"></script>
+<title>Chess Master</title><script src="chess.js"></script>
 <style>
 :root{--bg:#090f1d;--panel:#141f32;--text:#f7f3e9;--muted:#9cabc0;--light:#f0dfbd;--dark:#66815f;--accent:#e7b64f;--line:#ffffff16}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;padding:18px 14px 28px;background:radial-gradient(ellipse at 50% -10%,#30415d 0%,#111b2d 42%,#080d18 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
@@ -66,5 +66,6 @@ document.getElementById('newGame').onclick=()=>{game.reset();stopTimer();initial
 document.getElementById('undo').onclick=()=>{if(game.undo()){stopTimer();selected=null;legal=[];lastMove=null;render()}};
 document.getElementById('flip').onclick=()=>{flipped=!flipped;render()};document.getElementById('clear').onclick=()=>{marks=[];drawArrows()};
 ['light','dark'].forEach(id=>document.getElementById(id).onchange=e=>document.documentElement.style.setProperty('--'+id,e.target.value));
-document.getElementById('style').onchange=render;document.getElementById('time').onchange=()=>document.getElementById('newGame').click();showClocks();render();
+document.getElementById('style').onchange=render;document.getElementById('time').onchange=()=>document.getElementById('newGame').click();showClocks();
+try{render()}catch(err){console.error('Chess board render failed:',err);boardEl.innerHTML='';boardEl.style.display='grid';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const d=document.createElement('div');d.className='sq '+((r+c)%2?'dark':'light');const p=game.get(files[c]+(8-r));if(p){const s=document.createElement('span');s.className='piece';s.textContent=glyphs[p.color][p.type];d.appendChild(s)}boardEl.appendChild(d)}document.getElementById('status').textContent='Доска загружена в упрощённом режиме.'}
 </script></body></html>
