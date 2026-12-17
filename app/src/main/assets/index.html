@@ -39,7 +39,7 @@ body{padding:18px 14px 28px;background:radial-gradient(ellipse at 50% -12%,#344b
 <section class="panel"><p class="section">История ходов</p><div id="history" class="moves">Партия ещё не началась.</div></section>
 <div class="footer">Стрелки: проведите пальцем от одной клетки к другой. Нажмите на фигуру, затем на клетку назначения, чтобы сделать ход.</div></main>
 <script>
-if(Chess.prototype.game_over){Chess.prototype.isGameOver=Chess.prototype.game_over;Chess.prototype.isCheckmate=Chess.prototype.in_checkmate;Chess.prototype.isDraw=Chess.prototype.in_draw;Chess.prototype.isCheck=Chess.prototype.in_check;}\nconst game=new Chess(),boardEl=document.getElementById('board'),svg=document.getElementById('arrows'),files='abcdefgh';
+const game=new Chess();game.isGameOver=game.game_over;game.isCheckmate=game.in_checkmate;game.isDraw=game.in_draw;game.isCheck=game.in_check;\nconst boardEl=document.getElementById('board'),svg=document.getElementById('arrows'),files='abcdefgh';
 const glyphs={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
 const emojis={w:{k:'🤴',q:'👸',r:'🏰',b:'⛪',n:'🐴',p:'⚪'},b:{k:'👑',q:'👑',r:'🏯',b:'🔱',n:'🐎',p:'⚫'}};
 let selected=null,legal=[],flipped=false,marks=[],lastMove=null,down=null,swiped=false,initial=600,remaining={w:600,b:600},timer=null;
